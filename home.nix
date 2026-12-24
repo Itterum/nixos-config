@@ -45,6 +45,7 @@ in
     nautilus
     ternLauncher
     keepassxc
+    emacs
   ];
 
   programs.git = {
@@ -100,7 +101,7 @@ in
 
     input.keyboard.xkb = {
       layout = "us,ru";
-      options = "grp:alt_shift_toggle,caps:ctrl_modifier";
+      options = "grp:shifts_toggle,caps:ctrl_modifier";
     };
 
     prefer-no-csd = true;
@@ -129,20 +130,34 @@ in
 
     settings = {
       bar.default = {
+        start = [
+          "media"
+        ];
         center = [ ];
         end = [
-          "media"
           "tray"
           "notifications"
           "clipboard"
-          "network"
           "bluetooth"
           "volume"
           "brightness"
-          "battery"
           "clock"
           "control-center"
-          "session"
+        ];
+        margin_ends = 0;
+        radius = 0;
+      };
+
+      control_center = {
+        sidebar = "none";
+        sidebar_section = "none";
+        width = 600;
+        shortcuts = [
+          "bluetooth"
+          "caffeine"
+          "notification"
+          "power_profile"
+          "system"
         ];
       };
 
@@ -191,17 +206,34 @@ in
 
       osd.position = "top_right";
 
+      shell.launcher = {
+        categories = false;
+        compact = true;
+        layout = "simple";
+        show_icons = false;
+      };
+
+      shell.panel = {
+        control_center_placement = "floating";
+        control_center_position = "auto";
+        open_near_click_control_center = true;
+      };
+
       theme = {
         builtin = "Ayu";
         source = "builtin";
         wallpaper_scheme = "m3-content";
-        templates.builtin_ids = [
-          "foot"
-          "gtk3"
-          "gtk4"
-          "helix"
-          "niri"
-        ];
+        templates = {
+          builtin_ids = [
+            "emacs"
+            "foot"
+            "gtk3"
+            "gtk4"
+            "helix"
+            "niri"
+          ];
+          community_ids = [ "tern" ];
+        };
       };
 
       wallpaper = {
