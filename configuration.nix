@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   nix.settings.experimental-features = [
@@ -31,9 +31,13 @@
   #   xorg.libxcb
   # ];
 
-  programs.niri = {
+  # programs.niri = {
+  #   enable = true;
+  #   package = pkgs.niri;
+  # };
+  programs.sway = {
     enable = true;
-    package = pkgs.niri;
+    package = pkgs.sway;
   };
   programs.noctalia = {
     enable = true;
@@ -66,6 +70,7 @@
       "networkmanager"
       "wheel"
       "docker"
+      "libvirtd"
     ];
   };
 
@@ -113,6 +118,11 @@
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
     extraCompatPackages = [ pkgs.proton-ge-bin ];
+    package = pkgs.steam.override {
+      extraLibraries = p: [
+        p.rtmpdump
+      ];
+    };
   };
 
   # List packages installed in system profile.
@@ -125,6 +135,7 @@
     foot
     alacritty
     firefox
+    google-chrome
     wl-clipboard
     gnome-disk-utility
     xwayland-satellite
@@ -135,6 +146,26 @@
   virtualisation.docker.enable = true;
   virtualisation.docker.daemon.settings.storage-driver = "btrfs";
 
+  virtualisation.libvirtd = {
+    enable = true;
+    qemu.swtpm.enable = true;
+  };
+
+  programs.virt-manager.enable = true;
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "";
+  };
+
+  systemd.services.nix-gc.preStart = ''
+    ${config.nix.package}/bin/nix-env \
+      --profile /nix/var/nix/profiles/system \
+      --delete-generations +10
+  '';
+
+  boot.loader.systemd-boot.configurationLimit = 10;
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;

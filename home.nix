@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{
+  pkgs,
+  inputs,
+  lib,
+  ...
+}:
 let
   ternLauncher = pkgs.writeShellScriptBin "tern-nixos" ''
     export LD_LIBRARY_PATH="${
@@ -56,6 +61,7 @@ in
     size = 24;
     gtk.enable = true;
     x11.enable = true;
+    sway.enable = true;
   };
 
   programs.git = {
@@ -97,49 +103,38 @@ in
     };
   };
 
-  programs.niri.settings = {
-    outputs = {
-      "eDP-1" = {
-        mode = {
-          width = 1920;
-          height = 1080;
-          refresh = 74.973;
-        };
-        scale = 1;
+  wayland.windowManager.sway = {
+    enable = true;
+    extraConfig = ''
+      include ~/.config/sway/noctalia
+    '';
+    config = {
+      output."HDMI-A-1" = {
+        mode = "1920x1080@74.973Hz";
+        scale = "1";
+      };
+      modifier = "Mod4";
+      bars = [ ];
+      startup = [
+        { command = "noctalia"; }
+      ];
+      window = {
+        border = 2;
+        titlebar = false;
+      };
+      floating.border = 2;
+      gaps.inner = 0;
+
+      keybindings = lib.mkOptionDefault {
+        "Mod4+d" = "exec noctalia msg panel-toggle launcher";
+        "Mod4+Shift+x" = "exec noctalia msg session lock";
+        "Mod4+Shift+Return" = "exec ${ternLauncher}/bin/tern-nixos";
+      };
+      input."type:keyboard" = {
+        xkb_layout = "us,ru";
+        xkb_options = "grp:shifts_toggle,caps:ctrl_modifier";
       };
     };
-
-    input.keyboard.xkb = {
-      layout = "us,ru";
-      options = "grp:shifts_toggle,caps:ctrl_modifier";
-    };
-
-    cursor = {
-      theme = "Bibata-Modern-Classic";
-      size = 24;
-      hide-when-typing = true;
-      hide-after-inactive-ms = 1000;
-    };
-
-    prefer-no-csd = true;
-
-    binds = {
-      "Mod+H".action.focus-column-left = [ ];
-      "Mod+L".action.focus-column-right = [ ];
-      "Mod+J".action.focus-window-or-workspace-down = [ ];
-      "Mod+K".action.focus-window-or-workspace-up = [ ];
-
-      "Mod+Q".action.close-window = [ ];
-
-      "Mod+Return".action.spawn = "foot";
-      "Mod+Shift+Return".action.spawn = "${ternLauncher}/bin/tern-nixos";
-      "Mod+Space".action.spawn-sh = "noctalia msg panel-toggle launcher";
-      "Alt+Tab".action.spawn-sh = "noctalia msg window-switcher hold";
-    };
-
-    spawn-at-startup = [
-      { command = [ "noctalia" ]; }
-    ];
   };
 
   programs.noctalia = {
@@ -148,13 +143,16 @@ in
     settings = {
       bar.default = {
         start = [
-          "media"
+          "workspaces"
         ];
         center = [ ];
         end = [
+          "media"
           "tray"
+          "caffeine"
           "notifications"
           "clipboard"
+          "keyboard_layout"
           "bluetooth"
           "volume"
           "brightness"
@@ -203,10 +201,10 @@ in
           settings = {
             background_color = "surface_container";
             background_opacity = 0.88;
-            background_radius = 12.0;
+            background_radius = 0.0;
             center_password_text = false;
             input_opacity = 1.0;
-            input_radius = 6.0;
+            input_radius = 0.0;
             layout = "regular";
             show_caps_lock = true;
             show_keyboard_layout = true;
@@ -247,7 +245,7 @@ in
             "gtk3"
             "gtk4"
             "helix"
-            "niri"
+            "sway"
           ];
           community_ids = [ "tern" ];
         };
