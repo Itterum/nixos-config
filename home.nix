@@ -46,6 +46,7 @@ in
     ternLauncher
     keepassxc
     emacs
+    bibata-cursors
   ];
 
   programs.git = {
@@ -102,6 +103,13 @@ in
     input.keyboard.xkb = {
       layout = "us,ru";
       options = "grp:shifts_toggle,caps:ctrl_modifier";
+    };
+
+    cursor = {
+      theme = "Bibata-Modern-Ice";
+      size = 24;
+      hide-when-typing = true;
+      hide-after-inactive-ms = 1000;
     };
 
     prefer-no-csd = true;
