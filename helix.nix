@@ -13,6 +13,9 @@
 
       clang-tools
       lldb
+
+      lua-language-server
+      stylua
     ];
 
     settings = {
@@ -54,6 +57,14 @@
           name = "cpp";
           language-servers = [ "clangd" ];
           auto-format = true;
+        }
+        {
+          name = "lua";
+          auto-format = true;
+          formatter = {
+            command = "stylua";
+            args = [ "-" ];
+          };
         }
       ];
     };
