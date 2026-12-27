@@ -10,6 +10,12 @@
     "flakes"
   ];
   programs.nix-ld.enable = true;
+
+  programs.bash.loginShellInit = ''
+    if [ -r "/etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh" ]; then
+      . "/etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh"
+    fi
+  '';
   # programs.nix-ld.libraries = with pkgs; [
   #   stdenv.cc.cc
   #   zlib
@@ -31,13 +37,9 @@
   #   xorg.libxcb
   # ];
 
-  # programs.niri = {
-  #   enable = true;
-  #   package = pkgs.niri;
-  # };
-  programs.sway = {
+  programs.niri = {
     enable = true;
-    package = pkgs.sway;
+    package = pkgs.niri;
   };
   programs.noctalia = {
     enable = true;
@@ -51,6 +53,12 @@
 
   services.displayManager.noctalia-greeter = {
     enable = true;
+    settings.appearance.wallpaper = {
+      path = "${./wallpaper2.png}";
+      fill_mode = "crop";
+      blur = 0.0;
+      tint = 0.0;
+    };
   };
 
   services.dbus.enable = true;
@@ -89,6 +97,7 @@
   networking.networkmanager.enable = true;
   networking.firewall.allowedTCPPorts = [ 25565 ];
   networking.firewall.allowedUDPPorts = [ 19132 ];
+  networking.firewall.interfaces.enp4s0.allowedUDPPorts = [ 8376 ];
 
   # Set your time zone.
   time.timeZone = "Europe/Chisinau";
@@ -107,6 +116,7 @@
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.android_sdk.accept_license = true;
 
   hardware.graphics = {
     enable = true;
