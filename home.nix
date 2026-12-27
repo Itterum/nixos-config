@@ -334,9 +334,13 @@ in
       };
 
       theme = {
-        builtin = "Ayu";
-        source = "builtin";
-        wallpaper_scheme = "m3-content";
+        source = "wallpaper";
+        wallpaper_scheme = "m3-tonal-spot";
+        mode = "dark";
+        shell_mode = "follow";
+        pure_black_dark = true;
+        sync_color_scheme = true;
+        terminal_colors = "palette";
         templates = {
           builtin_ids = [
             "emacs"
