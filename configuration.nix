@@ -5,37 +5,13 @@
 { config, pkgs, ... }:
 
 {
+  home-manager.backupFileExtension = "backup";
+
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
   ];
   programs.nix-ld.enable = true;
-
-  programs.bash.loginShellInit = ''
-    if [ -r "/etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh" ]; then
-      . "/etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh"
-    fi
-  '';
-  # programs.nix-ld.libraries = with pkgs; [
-  #   stdenv.cc.cc
-  #   zlib
-  #   openssl
-  #   glib
-  #   gtk3
-  #   webkitgtk_4_1
-  #   libGL
-  #   vulkan-loader
-  #   wayland
-  #   libxkbcommon
-  #   fontconfig
-  #   freetype
-  #   dbus
-  #   xorg.libX11
-  #   xorg.libXcursor
-  #   xorg.libXi
-  #   xorg.libXrandr
-  #   xorg.libxcb
-  # ];
 
   programs.niri = {
     enable = true;
@@ -138,12 +114,9 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-    helix
     wget
     curl
     openssl
-    foot
-    alacritty
     firefox
     google-chrome
     wl-clipboard

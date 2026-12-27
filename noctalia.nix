@@ -1,0 +1,133 @@
+{
+  ...
+}:
+{
+  programs.noctalia = {
+    enable = true;
+
+    settings = {
+      bar.default = {
+        start = [
+          "workspaces"
+        ];
+        center = [ ];
+        end = [
+          "media"
+          "tray"
+          "caffeine"
+          "notifications"
+          "clipboard"
+          "keyboard_layout"
+          "bluetooth"
+          "volume"
+          "brightness"
+          "clock"
+          "control-center"
+        ];
+        margin_ends = 0;
+        radius = 0;
+      };
+
+      control_center = {
+        sidebar = "none";
+        sidebar_section = "none";
+        width = 600;
+        shortcuts = [
+          "bluetooth"
+          "caffeine"
+          "notification"
+          "power_profile"
+          "system"
+        ];
+      };
+
+      lockscreen_widgets = {
+        enabled = false;
+        schema_version = 2;
+        widget_order = [ "lockscreen-login-box@HDMI-A-1" ];
+
+        grid = {
+          cell_size = 16;
+          major_interval = 4;
+          visible = true;
+        };
+
+        widget."lockscreen-login-box@HDMI-A-1" = {
+          box_height = 196.0;
+          box_width = 810.0;
+          cx = 960.0;
+          cy = 898.0;
+          output = "HDMI-A-1";
+          placement_height = 1080.0;
+          placement_width = 1920.0;
+          rotation = 0.0;
+          type = "login_box";
+
+          settings = {
+            background_color = "surface_container";
+            background_opacity = 0.88;
+            background_radius = 0.0;
+            center_password_text = false;
+            input_opacity = 1.0;
+            input_radius = 0.0;
+            layout = "regular";
+            show_caps_lock = true;
+            show_keyboard_layout = true;
+            show_login_button = true;
+            show_media = true;
+            show_media_controls = true;
+            show_password_reveal = true;
+            show_session_buttons = true;
+            show_unlock_hint = true;
+            show_weather = true;
+          };
+        };
+      };
+
+      osd.position = "top_right";
+
+      shell.launcher = {
+        categories = false;
+        compact = true;
+        layout = "simple";
+        show_icons = false;
+      };
+
+      shell.panel = {
+        control_center_placement = "floating";
+        control_center_position = "auto";
+        open_near_click_control_center = true;
+      };
+
+      theme = {
+        source = "wallpaper";
+        wallpaper_scheme = "m3-tonal-spot";
+        mode = "dark";
+        shell_mode = "follow";
+        pure_black_dark = true;
+        sync_color_scheme = true;
+        terminal_colors = "palette";
+        templates = {
+          builtin_ids = [
+            "foot"
+            "gtk3"
+            "gtk4"
+            "helix"
+            "niri"
+          ];
+          community_ids = [ "tern" ];
+        };
+      };
+
+      wallpaper = {
+        enabled = true;
+        default.path = "${./wallpaper2.png}";
+      };
+
+      widget = {
+        clock.format = "{:%H:%M:%S}";
+        workspaces.style = "minimal";
+      };
+    };
+  };
+}
