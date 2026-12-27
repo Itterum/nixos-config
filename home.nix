@@ -25,6 +25,7 @@ in
     ./git.nix
     ./bash.nix
     ./cli.nix
+    ./browsers.nix
   ];
 
   home.stateVersion = "26.11";

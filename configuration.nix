@@ -117,8 +117,6 @@
     wget
     curl
     openssl
-    firefox
-    google-chrome
     wl-clipboard
     gnome-disk-utility
     xwayland-satellite

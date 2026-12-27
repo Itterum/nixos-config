@@ -11,7 +11,14 @@
     nix-output-monitor
     nvd
     lazydocker
+    uv
   ];
+
+  programs.direnv = {
+    enable = true;
+    enableBashIntegration = true;
+    nix-direnv.enable = true;
+  };
 
   programs.fzf = {
     enable = true;
