@@ -152,6 +152,33 @@
   ];
 
   services.udisks2.enable = true;
+  services.fstrim.enable = true;
+
+  fileSystems."/home/itterum/SSD-1TB" = {
+    device = "/dev/disk/by-uuid/6510f28d-3027-44b8-8573-55a8f899fee4";
+    fsType = "ext4";
+    options = [
+      "noatime"
+      "nodev"
+      "nosuid"
+      "nofail"
+      "x-systemd.automount"
+      "x-systemd.device-timeout=10s"
+    ];
+  };
+
+  fileSystems."/home/itterum/SSD-120GB" = {
+    device = "/dev/disk/by-uuid/f1836c98-253b-4cb5-9113-a452455a7139";
+    fsType = "ext4";
+    options = [
+      "noatime"
+      "nodev"
+      "nosuid"
+      "nofail"
+      "x-systemd.automount"
+      "x-systemd.device-timeout=10s"
+    ];
+  };
 
   virtualisation.docker.enable = true;
   virtualisation.docker.daemon.settings.storage-driver = "btrfs";
