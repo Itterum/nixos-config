@@ -10,6 +10,7 @@
     ./umbriel.nix
     ./luciole.nix
     ./helix.nix
+    ./nixvim.nix
     ./noctalia.nix
     ./tern.nix
     ./foot.nix

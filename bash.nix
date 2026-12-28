@@ -23,6 +23,7 @@
     shellAliases = {
       ll = "ls -lah";
       gs = "git status";
+      nv = "nvim";
       rebuild = "sudo nixos-rebuild switch --flake ~/dev/nixos-config#nixos";
     };
 
