@@ -7,6 +7,8 @@
   imports = [
     inputs.noctalia.homeModules.default
     ./niri.nix
+    ./umbriel.nix
+    ./luciole.nix
     ./helix.nix
     ./noctalia.nix
     ./tern.nix
@@ -25,6 +27,7 @@
     nautilus
     keepassxc
     bibata-cursors
+    gearlever
   ];
 
   home.sessionPath = [

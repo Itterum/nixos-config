@@ -2,7 +2,12 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 
 {
   home-manager.backupFileExtension = "backup";
@@ -11,12 +16,18 @@
     "nix-command"
     "flakes"
   ];
+  nix.settings.extra-substituters = [ "https://noctalia.cachix.org" ];
+  nix.settings.extra-trusted-public-keys = [
+    "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+  ];
   programs.nix-ld.enable = true;
 
   programs.niri = {
     enable = true;
     package = pkgs.niri;
   };
+  programs.umbriel.enable = true;
+  systemd.user.services.niri-flake-polkit.wantedBy = [ "umbriel.service" ];
   programs.noctalia = {
     enable = true;
     recommendedServices.enable = true;
@@ -25,7 +36,24 @@
   xdg.portal = {
     enable = true;
     xdgOpenUsePortal = true;
+    extraPortals = [
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+    ];
+    config.niri = {
+      default = [
+        "gnome"
+        "gtk"
+      ];
+      "org.freedesktop.impl.portal.Access" = [ "gtk" ];
+      "org.freedesktop.impl.portal.Notification" = [ "gtk" ];
+      "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+      "org.freedesktop.impl.portal.FileChooser" = [
+        "luciole"
+        "gtk"
+      ];
+    };
   };
+  xdg.mime.defaultApplications."inode/directory" = "org.gnome.Nautilus.desktop";
 
   services.displayManager.noctalia-greeter = {
     enable = true;
@@ -103,12 +131,20 @@
     enable = true;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
-    extraCompatPackages = [ pkgs.proton-ge-bin ];
+    extraCompatPackages = [
+      pkgs.proton-ge-bin
+      pkgs.dwproton-bin
+    ];
     package = pkgs.steam.override {
       extraLibraries = p: [
         p.rtmpdump
       ];
     };
+  };
+
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
   };
 
   # List packages installed in system profile.
@@ -123,6 +159,7 @@
   ];
 
   services.udisks2.enable = true;
+  services.gvfs.enable = true;
   services.fstrim.enable = true;
 
   fileSystems."/home/itterum/SSD-1TB" = {

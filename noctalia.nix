@@ -1,18 +1,46 @@
 {
+  inputs,
+  pkgs,
   ...
 }:
 {
   programs.noctalia = {
     enable = true;
+    extraPackages = with pkgs; [
+      gpu-screen-recorder
+      slurp
+    ];
 
     settings = {
+      plugins = {
+        enabled = [
+          "noctalia/umbriel-companion"
+          "noctalia/screen_recorder"
+        ];
+        source = [
+          {
+            name = "official";
+            kind = "path";
+            location = "${inputs.noctalia-plugins}";
+            enabled = true;
+          }
+          {
+            name = "community";
+            kind = "git";
+            location = "https://github.com/noctalia-dev/community-plugins";
+            enabled = true;
+          }
+        ];
+      };
       bar.default = {
         start = [
           "workspaces"
+          "noctalia/umbriel-companion:bar"
         ];
         center = [ ];
         end = [
           "media"
+          "noctalia/screen_recorder:recorder"
           "tray"
           "caffeine"
           "notifications"
@@ -114,6 +142,8 @@
             "gtk4"
             "helix"
             "niri"
+            "umbriel"
+            "luciole"
           ];
           community_ids = [ "tern" ];
         };
