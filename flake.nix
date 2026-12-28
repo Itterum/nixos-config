@@ -15,10 +15,6 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     prism-launcher = {
       url = "github:Diegiwg/PrismLauncher-Cracked";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -31,7 +27,6 @@
       home-manager,
       niri-flake,
       noctalia,
-      noctalia-greeter,
       prism-launcher,
       ...
     }:

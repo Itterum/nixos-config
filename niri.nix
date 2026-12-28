@@ -55,7 +55,7 @@
 
     binds = {
       "Mod+Return".action.spawn = "foot";
-      "Mod+Shift+Return".action.spawn = "tern-nixos";
+      "Mod+Shift+Return".action.spawn = "tern";
       "Mod+Space".action.spawn-sh = "noctalia msg panel-toggle launcher";
       "Mod+Shift+X".action.spawn-sh = "noctalia msg session lock";
       "Mod+Shift+Q".action.close-window = [ ];
