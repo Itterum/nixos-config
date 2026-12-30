@@ -22,12 +22,13 @@ in
         mode = "1920x1080@74.973";
         scale = 1.0;
         workspaces = 10;
+        direct_scanout = false;
       };
 
       input = {
         keyboard = {
           layout = "us,ru";
-          options = "grp:shifts_toggle,caps:ctrl_modifier";
+          options = "grp:shifts_toggle";
         };
         cursor = {
           theme = "Bibata-Modern-Classic";

@@ -38,10 +38,18 @@
     colorschemes.base16.enable = true;
 
     extraConfigLua = ''
-      -- Noctalia generates this module at runtime, outside the Nix store.
-      if vim.fn.filereadable(vim.fn.stdpath("config") .. "/lua/matugen.lua") == 1 then
-        require("matugen").setup()
+      -- Base16 does not emit ColorScheme when applying a palette directly.
+      local base16 = require("base16-colorscheme")
+      local setup = base16.setup
+      base16.setup = function(...)
+        setup(...)
+        vim.api.nvim_exec_autocmds("ColorScheme", { pattern = "base16" })
       end
+
+      -- Preserve the initialization line recognized by Noctalia's hook.
+      -- stylua: ignore
+      local ok, matugen = pcall(require, 'matugen')
+      if ok then matugen.setup() end
     '';
 
     extraPackages = with pkgs; [

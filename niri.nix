@@ -25,7 +25,7 @@
 
     input.keyboard.xkb = {
       layout = "us,ru";
-      options = "grp:shifts_toggle,caps:ctrl_modifier";
+      options = "grp:shifts_toggle";
     };
 
     cursor = {

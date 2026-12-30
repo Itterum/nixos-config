@@ -27,7 +27,14 @@
     package = pkgs.niri;
   };
   programs.umbriel.enable = true;
-  systemd.user.services.niri-flake-polkit.wantedBy = [ "umbriel.service" ];
+  programs.sway = {
+    enable = true;
+    wrapperFeatures.gtk = true;
+  };
+  systemd.user.services.niri-flake-polkit.wantedBy = [
+    "umbriel.service"
+    "sway-session.target"
+  ];
   programs.noctalia = {
     enable = true;
     recommendedServices.enable = true;
@@ -38,6 +45,10 @@
     xdgOpenUsePortal = true;
     extraPortals = [
       inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+    ];
+    config.sway."org.freedesktop.impl.portal.FileChooser" = [
+      "luciole"
+      "gtk"
     ];
     config.niri = {
       default = [
@@ -68,6 +79,12 @@
   services.dbus.enable = true;
   security.polkit.enable = true;
   services.accounts-daemon.enable = true;
+
+  services.journald.settings.Journal = {
+    Storage = "persistent";
+    SyncIntervalSec = "5s";
+    SystemMaxUse = "512M";
+  };
 
   services.pipewire = {
     enable = true;
@@ -110,9 +127,21 @@
   i18n.defaultLocale = "en_US.UTF-8";
 
   # Configure keyboard layouts and shortcuts
+  services.keyd = {
+    enable = true;
+    keyboards.default = {
+      ids = [ "*" ];
+      settings.main = {
+        capslock = "overload(control, esc)";
+        # Preserve distinct Shift keys for XKB's grp:shifts_toggle.
+        rightshift = "rightshift";
+      };
+    };
+  };
+
   services.xserver.xkb = {
     layout = "us,ru";
-    options = "grp:alt_shift_toggle,caps:ctrl_modifier";
+    options = "grp:alt_shift_toggle";
     variant = "";
   };
 

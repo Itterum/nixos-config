@@ -7,6 +7,7 @@
   imports = [
     inputs.noctalia.homeModules.default
     ./niri.nix
+    ./sway.nix
     ./umbriel.nix
     ./luciole.nix
     ./helix.nix
@@ -17,6 +18,7 @@
     ./git.nix
     ./bash.nix
     ./cli.nix
+    ./gpu-diagnostics.nix
     ./browsers.nix
     ./android.nix
   ];

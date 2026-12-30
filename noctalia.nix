@@ -1,21 +1,8 @@
 {
-  config,
   inputs,
   pkgs,
   ...
 }:
-let
-  neovimTemplateSource = pkgs.fetchurl {
-    url = "https://raw.githubusercontent.com/noctalia-dev/community-templates/849e65f052a42c36f8939fe9bf58e4e45f1bfca1/neovim/matugen-template.lua";
-    hash = "sha256-TMJupd13ngBVxPqXCtfWiKaaHgXo+ZOB11/EKh4RWyE=";
-  };
-  # Notify statusline and other plugins after Base16 applies the palette.
-  neovimTemplate = pkgs.runCommand "noctalia-neovim-template.lua" { } ''
-    substitute ${neovimTemplateSource} "$out" \
-      --replace-fail $'end\n\n-- Register a signal handler' \
-      $'  vim.api.nvim_exec_autocmds("ColorScheme", { pattern = "noctalia" })\nend\n\n-- Register a signal handler'
-  '';
-in
 {
   programs.noctalia = {
     enable = true;
@@ -155,15 +142,14 @@ in
             "gtk4"
             "helix"
             "niri"
+            "sway"
             "umbriel"
             "luciole"
           ];
-          community_ids = [ "tern" ];
-          user.nvim-base16 = {
-            input_path = "${neovimTemplate}";
-            output_path = "$XDG_CONFIG_HOME/nvim/lua/matugen.lua";
-            post_hook = ''${pkgs.procps}/bin/pkill --signal USR1 --require-handler --euid ${config.home.username} --exact nvim || test "$?" -eq 1'';
-          };
+          community_ids = [
+            "tern"
+            "neovim"
+          ];
         };
       };
 
