@@ -18,7 +18,6 @@
     ./git.nix
     ./bash.nix
     ./cli.nix
-    ./gpu-diagnostics.nix
     ./browsers.nix
     ./android.nix
   ];
